@@ -137,6 +137,40 @@ class DryRunResult:
     network_called: bool = False
 
 
+@dataclass(frozen=True)
+class ShortMediaInfo:
+    path: Path
+    width: int
+    height: int
+    duration_seconds: float
+
+    @property
+    def is_vertical_9_16(self) -> bool:
+        if self.width <= 0 or self.height <= 0:
+            return False
+        if self.width >= self.height:
+            return False
+        ratio = self.width / self.height
+        return abs(ratio - (9 / 16)) < 0.02
+
+    @property
+    def under_three_minutes(self) -> bool:
+        return 0 < self.duration_seconds < 180
+
+
+@dataclass(frozen=True)
+class ShortUploadResult:
+    index: int
+    title: str
+    video_path: str
+    youtube_video_id: str | None
+    youtube_url: str | None
+    upload_status: str
+    privacy_status: str
+    verified: bool
+    error: str | None = None
+
+
 def youtube_watch_url(video_id: str) -> str:
     return f"https://www.youtube.com/watch?v={video_id}"
 

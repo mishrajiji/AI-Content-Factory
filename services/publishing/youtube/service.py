@@ -8,9 +8,12 @@ from __future__ import annotations
 
 import json
 import os
+import subprocess
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 from urllib import error, request
+
+from googleapiclient.http import MediaFileUpload
 
 from config.settings import YouTubePublishConfig, load_youtube_publish_config
 from services.publishing.youtube.errors import (
@@ -25,6 +28,7 @@ from services.publishing.youtube.models import (
     DryRunResult,
     FileCheck,
     ParsedPublishPackage,
+    ShortMediaInfo,
     YouTubePublishRequest,
 )
 from services.publishing.youtube.oauth import (
@@ -84,6 +88,19 @@ class YouTubePublishingService:
     ) -> AuthenticatedChannel:
         """Read-only account check. Does not require publishing to be enabled."""
         return verify_authenticated_channel(self.config, interactive=interactive)
+
+    def require_expected_channel(
+        self,
+        expected_title: str = "Rahasya Ke Peeche",
+        *,
+        interactive: bool = False,
+    ) -> AuthenticatedChannel:
+        channel = self.verify_authenticated_channel(interactive=interactive)
+        if channel.title != expected_title:
+            raise YouTubePublishValidationError(
+                f"Authenticated channel is {channel.title!r}, expected {expected_title!r}."
+            )
+        return channel
 
     def build_oauth_token_request(self) -> dict[str, str]:
         """Construct the OAuth refresh payload. Does not send it."""
@@ -225,6 +242,139 @@ class YouTubePublishingService:
         requests = self.build_publish_requests(parsed)
         for item in requests:
             self._send_publish_request(item)
+
+    def inspect_short_media(self, path: Path | str) -> ShortMediaInfo:
+        resolved = resolve_project_path(path)
+        check = _check_file("short", resolved)
+        if not check.ok:
+            raise YouTubePublishValidationError(f"{resolved.as_posix()}: {check.detail}")
+        probe = subprocess.run(
+            [
+                "ffprobe",
+                "-v",
+                "error",
+                "-select_streams",
+                "v:0",
+                "-show_entries",
+                "stream=width,height",
+                "-show_entries",
+                "format=duration",
+                "-of",
+                "json",
+                resolved.as_posix(),
+            ],
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+        if probe.returncode != 0:
+            detail = (probe.stderr or probe.stdout or "ffprobe failed").strip()
+            raise YouTubePublishValidationError(
+                f"Could not inspect Short media {resolved.as_posix()}: {detail}"
+            )
+        try:
+            payload = json.loads(probe.stdout)
+            stream = (payload.get("streams") or [{}])[0]
+            width = int(stream.get("width") or 0)
+            height = int(stream.get("height") or 0)
+            duration = float((payload.get("format") or {}).get("duration") or 0)
+        except (TypeError, ValueError, json.JSONDecodeError) as exc:
+            raise YouTubePublishValidationError(
+                f"Could not parse Short media probe for {resolved.as_posix()}."
+            ) from exc
+        info = ShortMediaInfo(
+            path=resolved,
+            width=width,
+            height=height,
+            duration_seconds=duration,
+        )
+        if not info.is_vertical_9_16:
+            raise YouTubePublishValidationError(
+                f"{resolved.as_posix()} is {width}x{height}, expected vertical 9:16."
+            )
+        if not info.under_three_minutes:
+            raise YouTubePublishValidationError(
+                f"{resolved.as_posix()} duration {duration:.2f}s is not under 3 minutes."
+            )
+        return info
+
+    def upload_short(
+        self,
+        publish_request: YouTubePublishRequest,
+        *,
+        youtube_client: Any | None = None,
+        media_upload_factory: Callable[..., Any] | None = None,
+    ) -> dict[str, Any]:
+        """Upload one Short via videos.insert. Never uploads long-form or thumbnails."""
+        if publish_request.kind != "short":
+            raise YouTubePublishValidationError(
+                f"upload_short refused kind={publish_request.kind!r}."
+            )
+        if publish_request.privacy_status != "private":
+            raise YouTubePublishValidationError(
+                "Shorts must be uploaded with privacyStatus=private."
+            )
+        self._guard_publish()
+        video_path = resolve_project_path(publish_request.video_path)
+        check = _check_file("short", video_path)
+        if not check.ok:
+            raise YouTubePublishValidationError(f"{video_path.as_posix()}: {check.detail}")
+        self.inspect_short_media(video_path)
+
+        factory = media_upload_factory or MediaFileUpload
+        media = factory(
+            video_path.as_posix(),
+            mimetype="video/mp4",
+            resumable=True,
+        )
+        client = youtube_client or self.build_api_client(interactive=False)
+        body = publish_request.api_body()
+        body["status"]["privacyStatus"] = "private"
+        insert = client.videos().insert(
+            part="snippet,status",
+            body=body,
+            media_body=media,
+        )
+        response = insert.execute(num_retries=0)
+        if not isinstance(response, dict) or not str(response.get("id") or "").strip():
+            raise YouTubePublishError("videos.insert did not return a YouTube video id.")
+        return response
+
+    def verify_uploaded_video(
+        self,
+        video_id: str,
+        *,
+        expected_title: str,
+        expected_privacy: str = "private",
+        youtube_client: Any | None = None,
+    ) -> dict[str, Any]:
+        """Read-only videos.list check. Does not require publishing to be enabled."""
+        video_id = str(video_id or "").strip()
+        if not video_id:
+            raise YouTubePublishValidationError("YouTube video id is missing.")
+        client = youtube_client or self.build_api_client(interactive=False)
+        response = (
+            client.videos()
+            .list(part="status,snippet", id=video_id)
+            .execute(num_retries=0)
+        )
+        items = response.get("items") if isinstance(response, dict) else None
+        if not items:
+            raise YouTubePublishError(f"videos.list returned no item for {video_id}.")
+        item = items[0]
+        status = item.get("status") or {}
+        snippet = item.get("snippet") or {}
+        privacy = str(status.get("privacyStatus") or "").strip()
+        title = str(snippet.get("title") or "").strip()
+        if privacy != expected_privacy:
+            raise YouTubePublishError(
+                f"Video {video_id} privacyStatus={privacy!r}, expected {expected_privacy!r}."
+            )
+        if title != expected_title:
+            raise YouTubePublishError(
+                f"Video {video_id} title={title!r}, expected {expected_title!r}."
+            )
+        return item
 
     def _send_publish_request(self, publish_request: YouTubePublishRequest) -> dict[str, Any]:
         self._guard_publish()

@@ -46,9 +46,10 @@
       "end": "`0:43` (42.6s)",
       "duration": "~43s (scene: `hook`)",
       "video_path": "content/output/publishing/shorts/miracles_supernatural_short_01.mp4",
-      "youtube_video_id": null,
-      "youtube_url": null,
-      "upload_status": "NOT_PUBLISHED"
+      "youtube_video_id": "BzdNLndAqCs",
+      "youtube_url": "https://www.youtube.com/watch?v=BzdNLndAqCs",
+      "upload_status": "UPLOADED",
+      "privacy_status": "private"
     },
     {
       "index": 2,
@@ -68,9 +69,10 @@
       "end": "`7:12` (432.2s)",
       "duration": "~24s (scene: `fatima`)",
       "video_path": "content/output/publishing/shorts/miracles_supernatural_short_02.mp4",
-      "youtube_video_id": null,
-      "youtube_url": null,
-      "upload_status": "NOT_PUBLISHED"
+      "youtube_video_id": "pkPzAeEoilI",
+      "youtube_url": "https://www.youtube.com/watch?v=pkPzAeEoilI",
+      "upload_status": "UPLOADED",
+      "privacy_status": "private"
     },
     {
       "index": 3,
@@ -91,9 +93,10 @@
       "end": "`8:40` (519.6s)",
       "duration": "~36s (scene: `open_question`)",
       "video_path": "content/output/publishing/shorts/miracles_supernatural_short_03.mp4",
-      "youtube_video_id": null,
-      "youtube_url": null,
-      "upload_status": "NOT_PUBLISHED"
+      "youtube_video_id": "tNq0fiLZZos",
+      "youtube_url": "https://www.youtube.com/watch?v=tNq0fiLZZos",
+      "upload_status": "UPLOADED",
+      "privacy_status": "private"
     }
   ],
   "longform": {

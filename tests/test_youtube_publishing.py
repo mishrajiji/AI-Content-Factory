@@ -20,6 +20,7 @@ from config.settings import (
 from services.publishing.youtube import (
     YouTubeCredentialsError,
     YouTubePublishDisabledError,
+    YouTubePublishValidationError,
     YouTubePublishingService,
     parse_publish_package,
 )
@@ -522,6 +523,126 @@ class YouTubeOAuthHelperTests(unittest.TestCase):
             self.assertNotIn("desktop-client-secret", printed)
             self.assertNotIn("access-token-value", printed)
             self.assertNotIn("refresh-token-value", printed)
+
+
+class YouTubeShortUploadTests(unittest.TestCase):
+    def test_upload_short_is_blocked_when_disabled(self):
+        holder = _populated_tmp()
+        with holder:
+            service = YouTubePublishingService(_config(Path(holder.name), enabled=False))
+            request = service.build_publish_requests()[1]
+            with self.assertRaises(YouTubePublishDisabledError):
+                service.upload_short(request)
+
+    def test_upload_short_rejects_longform_request(self):
+        holder = _populated_tmp()
+        with holder:
+            service = YouTubePublishingService(_config(Path(holder.name), enabled=True))
+            longform = service.build_publish_requests()[0]
+            with self.assertRaisesRegex(YouTubePublishValidationError, "refused kind"):
+                service.upload_short(longform)
+
+    def test_upload_short_calls_videos_insert_once_as_private(self):
+        holder = _populated_tmp()
+        with holder:
+            tmp = Path(holder.name)
+            (tmp / "youtube_client_secret.json").write_text("{}", encoding="utf-8")
+            (tmp / "youtube_token.json").write_text("{}", encoding="utf-8")
+            service = YouTubePublishingService(_config(tmp, enabled=True))
+            request = [item for item in service.build_publish_requests() if item.kind == "short"][0]
+            youtube = mock.Mock()
+            insert = youtube.videos.return_value.insert.return_value
+            insert.execute.return_value = {"id": "shortVideoId1", "snippet": {"title": request.title}}
+            media = object()
+            factory = mock.Mock(return_value=media)
+            fake_info = mock.Mock()
+            with mock.patch.object(service, "inspect_short_media", return_value=fake_info):
+                response = service.upload_short(
+                    request,
+                    youtube_client=youtube,
+                    media_upload_factory=factory,
+                )
+            self.assertEqual(response["id"], "shortVideoId1")
+            factory.assert_called_once()
+            youtube.videos.return_value.insert.assert_called_once()
+            kwargs = youtube.videos.return_value.insert.call_args.kwargs
+            self.assertEqual(kwargs["part"], "snippet,status")
+            self.assertEqual(kwargs["body"]["status"]["privacyStatus"], "private")
+            self.assertEqual(kwargs["body"]["snippet"]["title"], request.title)
+            self.assertIs(kwargs["media_body"], media)
+            insert.execute.assert_called_once_with(num_retries=0)
+            youtube.thumbnails.assert_not_called()
+
+    def test_verify_uploaded_video_checks_private_title(self):
+        holder = _populated_tmp()
+        with holder:
+            service = YouTubePublishingService(_config(Path(holder.name), enabled=False))
+            youtube = mock.Mock()
+            youtube.videos.return_value.list.return_value.execute.return_value = {
+                "items": [
+                    {
+                        "id": "shortVideoId1",
+                        "snippet": {"title": "क्या हर अनोखी घटना चमत्कार होती है?"},
+                        "status": {"privacyStatus": "private"},
+                    }
+                ]
+            }
+            item = service.verify_uploaded_video(
+                "shortVideoId1",
+                expected_title="क्या हर अनोखी घटना चमत्कार होती है?",
+                youtube_client=youtube,
+            )
+            self.assertEqual(item["status"]["privacyStatus"], "private")
+            youtube.videos.return_value.list.assert_called_once_with(
+                part="status,snippet",
+                id="shortVideoId1",
+            )
+
+    def test_patch_short_records_preserves_longform(self):
+        from services.publishing.youtube.manifest import patch_short_youtube_records
+
+        holder = _populated_tmp()
+        with holder:
+            tmp = Path(holder.name)
+            manifest = tmp / "manifest.json"
+            manifest.write_text(
+                json.dumps(
+                    {
+                        "publishing_status": "LONGFORM_UPLOADED",
+                        "longform": {
+                            "youtube_video_id": "_IuVMKzyaeU",
+                            "youtube_url": "https://www.youtube.com/watch?v=_IuVMKzyaeU",
+                            "upload_status": "UPLOADED",
+                            "privacy_status": "private",
+                        },
+                        "shorts_metadata": [
+                            {"index": 1, "upload_status": "NOT_PUBLISHED", "youtube_video_id": None},
+                            {"index": 2, "upload_status": "NOT_PUBLISHED", "youtube_video_id": None},
+                        ],
+                    },
+                    ensure_ascii=False,
+                    indent=2,
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+            patch_short_youtube_records(
+                manifest,
+                {
+                    1: {
+                        "youtube_video_id": "aaa",
+                        "youtube_url": "https://www.youtube.com/watch?v=aaa",
+                        "upload_status": "UPLOADED",
+                        "privacy_status": "private",
+                    }
+                },
+            )
+            payload = json.loads(manifest.read_text(encoding="utf-8"))
+            self.assertEqual(payload["longform"]["youtube_video_id"], "_IuVMKzyaeU")
+            self.assertEqual(payload["longform"]["upload_status"], "UPLOADED")
+            self.assertEqual(payload["shorts_metadata"][0]["youtube_video_id"], "aaa")
+            self.assertEqual(payload["shorts_metadata"][0]["privacy_status"], "private")
+            self.assertEqual(payload["shorts_metadata"][1]["upload_status"], "NOT_PUBLISHED")
 
 
 class YouTubeOAuthDisabledPublishingTests(unittest.TestCase):
