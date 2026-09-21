@@ -3,3 +3,16 @@
 __pycache__/
 *.pyc
 .DS_Store
+
+# OAuth / credential files — never commit
+config/youtube_token.json
+config/youtube_client_secret.json
+
+# Generated media (pipeline artifacts)
+content/output/**/*.mp4
+content/output/**/*.mp3
+content/output/**/*.jpg
+content/output/**/*.jpeg
+content/output/**/*.png
+content/output/**/*.wav
+content/output/video/_assembly_work/

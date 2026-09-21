@@ -1,0 +1,1004 @@
+{
+  "version": 1,
+  "source_scene_plan": "content/output/video/miracles_supernatural_scene_plan.json",
+  "source_script": "content/scripts/miracles_supernatural_script_hi_v3.md",
+  "source_audio": "content/output/audio/miracles_supernatural_hi_v3.mp3",
+  "audio_duration_seconds": 519.6,
+  "planner": "production-optimizer",
+  "notes": [
+    "Optimized from the existing scene plan without changing narration timings.",
+    "Generated video is reserved for moments where motion carries the idea.",
+    "Stills use Ken Burns/parallax in assembly. Motion graphics cover concepts and data.",
+    "Each generated_image asset is one Leonardo Phoenix 1.0 FAST still.",
+    "Each generated_video asset is one Leonardo Motion 2.0 Fast clip (tested RESOLUTION_480).",
+    "Motion graphics and text overlays are local FFmpeg/Python jobs, not Leonardo/Runway.",
+    "Runway remains a fallback provider in code but is not used for this production plan.",
+    "No paid visual generation was performed while creating this plan.",
+    "Human-subject prompts use Indian context where narration calls for people; Lourdes and Fatima keep their European historical settings; science/psychology graphics stay conceptual."
+  ],
+  "totals": {
+    "total_unique_assets": 27,
+    "generated_video_count": 6,
+    "generated_image_count": 12,
+    "motion_graphic_count": 7,
+    "text_overlay_count": 2,
+    "reuse_count": 3,
+    "estimated_runway_generated_assets": 0,
+    "estimated_leonardo_image_assets": 12,
+    "estimated_leonardo_motion_assets": 6
+  },
+  "assets": [
+    {
+      "id": "img_hospital_corridor",
+      "asset_type": "generated_image",
+      "visual_prompt": "Photoreal documentary still: empty contemporary Indian hospital corridor at dusk, one vacant bed visible through an open door, muted teal and warm practical lights, no miracle glow, no identifiable patient, cinematic 1280x720",
+      "estimated_duration_seconds": 1.0,
+      "can_reuse_elsewhere": true,
+      "used_in_scenes": [
+        1,
+        9
+      ],
+      "generation_provider": "leonardo",
+      "generation_model": "phoenix-v1.0",
+      "notes": ""
+    },
+    {
+      "id": "vid_hook_ambiguous_light",
+      "asset_type": "generated_video",
+      "visual_prompt": "Cinematic documentary clip of a contemporary Indian crowd of mixed ages in everyday clothing looking toward an indistinct glow in the distance. Light remains ambiguous, not a confirmed apparition. Soft handheld drift, muted gold and blue, realistic Indian faces, no traditional costume spectacle, no text, no logos",
+      "estimated_duration_seconds": 8.0,
+      "can_reuse_elsewhere": true,
+      "used_in_scenes": [
+        1,
+        14
+      ],
+      "generation_provider": "leonardo",
+      "generation_model": "motion_2.0-fast",
+      "notes": "Generate one Motion 2.0 Fast clip; assembly holds or gently loops to cover narration."
+    },
+    {
+      "id": "img_prayer_uncertainty",
+      "asset_type": "generated_image",
+      "visual_prompt": "Close documentary still of adult Indian hands in quiet prayer, face partly out of frame, ordinary contemporary indoor light, uncertainty rather than ecstasy, no temple or religious symbol centered as proof, photoreal, 1280x720",
+      "estimated_duration_seconds": 1.0,
+      "can_reuse_elsewhere": true,
+      "used_in_scenes": [
+        1,
+        5
+      ],
+      "generation_provider": "leonardo",
+      "generation_model": "phoenix-v1.0",
+      "notes": ""
+    },
+    {
+      "id": "txt_hook_question",
+      "asset_type": "text_overlay",
+      "visual_prompt": "Minimal Hindi title card over a darkened still: 'क्या हर अनोखी घटना चमत्कार होती है?' Clean sans-serif, slow fade, no spectacle",
+      "estimated_duration_seconds": 6.6,
+      "can_reuse_elsewhere": false,
+      "used_in_scenes": [
+        1
+      ],
+      "generation_provider": "local",
+      "generation_model": "",
+      "notes": ""
+    },
+    {
+      "id": "img_observers_ambiguous_event",
+      "asset_type": "generated_image",
+      "visual_prompt": "Wide documentary still: several Indian civilians of different ages in everyday clothing observing the same ambiguous outdoor event in an ordinary neighborhood, mixed expressions, faint abstract cultural motifs without naming a religion or showing a temple, overcast light, 1280x720",
+      "estimated_duration_seconds": 1.0,
+      "can_reuse_elsewhere": true,
+      "used_in_scenes": [
+        2
+      ],
+      "generation_provider": "leonardo",
+      "generation_model": "phoenix-v1.0",
+      "notes": ""
+    },
+    {
+      "id": "mg_three_questions",
+      "asset_type": "motion_graphic",
+      "visual_prompt": "Editorial motion graphic with three sequential cards in Hindi/English: 1 unusual event, 2 accurate report, 3 supernatural cause. Neutral evidence board, no miracle imagery, calm kinetic type",
+      "estimated_duration_seconds": 40.071,
+      "can_reuse_elsewhere": false,
+      "used_in_scenes": [
+        2
+      ],
+      "generation_provider": "local",
+      "generation_model": "",
+      "notes": ""
+    },
+    {
+      "id": "vid_agency_night",
+      "asset_type": "generated_video",
+      "visual_prompt": "Nighttime interior documentary clip: an Indian person in an ordinary contemporary Indian home reacts to an unclear sound, curtain shifts, shadows move, no ghost or figure is revealed. Natural low light, subtle tension, photoreal, single continuous take feeling",
+      "estimated_duration_seconds": 8.0,
+      "can_reuse_elsewhere": false,
+      "used_in_scenes": [
+        3
+      ],
+      "generation_provider": "leonardo",
+      "generation_model": "motion_2.0-fast",
+      "notes": "Generate one Motion 2.0 Fast clip; assembly holds or gently loops to cover narration."
+    },
+    {
+      "id": "vid_apophenia_clouds",
+      "asset_type": "generated_video",
+      "visual_prompt": "Time-lapse documentary clip of ordinary monsoon clouds in which a face-like pattern briefly appears and dissolves back into randomness. No divine figure, restrained wonder, photoreal sky",
+      "estimated_duration_seconds": 8.0,
+      "can_reuse_elsewhere": false,
+      "used_in_scenes": [
+        4
+      ],
+      "generation_provider": "leonardo",
+      "generation_model": "motion_2.0-fast",
+      "notes": "Generate one Motion 2.0 Fast clip; assembly holds or gently loops to cover narration."
+    },
+    {
+      "id": "mg_confirmation_bias",
+      "asset_type": "motion_graphic",
+      "visual_prompt": "Motion graphic memory board: one vividly highlighted 'answered' prayer versus many faded unanswered entries; a prediction label is rewritten after an event. Neutral documentary type, no endorsement of any faith",
+      "estimated_duration_seconds": 20.836,
+      "can_reuse_elsewhere": false,
+      "used_in_scenes": [
+        5
+      ],
+      "generation_provider": "local",
+      "generation_model": "",
+      "notes": ""
+    },
+    {
+      "id": "vid_memory_reconstruction",
+      "asset_type": "generated_video",
+      "visual_prompt": "Intimate documentary clip of an Indian person recalling an intense event while the remembered image subtly restitches: a detail shifts, a blank is filled by a later explanation. Ordinary contemporary room, photoreal, not horror, confidence separated from accuracy",
+      "estimated_duration_seconds": 8.0,
+      "can_reuse_elsewhere": false,
+      "used_in_scenes": [
+        6
+      ],
+      "generation_provider": "leonardo",
+      "generation_model": "motion_2.0-fast",
+      "notes": "Generate one Motion 2.0 Fast clip; assembly holds or gently loops to cover narration."
+    },
+    {
+      "id": "img_vivid_experience",
+      "asset_type": "generated_image",
+      "visual_prompt": "Close documentary portrait of an Indian adult after an intense personal experience, eyes wet, ordinary contemporary Indian room, earthly lighting, everyday clothing, no supernatural proof in frame, 1280x720",
+      "estimated_duration_seconds": 1.0,
+      "can_reuse_elsewhere": false,
+      "used_in_scenes": [
+        7
+      ],
+      "generation_provider": "leonardo",
+      "generation_model": "phoenix-v1.0",
+      "notes": ""
+    },
+    {
+      "id": "img_grief_and_hope",
+      "asset_type": "generated_image",
+      "visual_prompt": "Respectful still of a contemporary Indian hospital waiting area at dawn: two Indian family members holding hands, empty chair, window light, no staged miracle recovery, photoreal 1280x720",
+      "estimated_duration_seconds": 1.0,
+      "can_reuse_elsewhere": true,
+      "used_in_scenes": [
+        7
+      ],
+      "generation_provider": "leonardo",
+      "generation_model": "phoenix-v1.0",
+      "notes": ""
+    },
+    {
+      "id": "img_story_transmission",
+      "asset_type": "generated_image",
+      "visual_prompt": "Documentary still of an Indian family conversation around a table with a book and a muted television in the background. Communal storytelling in a contemporary Indian home, everyday clothing, no ridicule, warm practical light, 1280x720",
+      "estimated_duration_seconds": 1.0,
+      "can_reuse_elsewhere": false,
+      "used_in_scenes": [
+        7
+      ],
+      "generation_provider": "leonardo",
+      "generation_model": "phoenix-v1.0",
+      "notes": ""
+    },
+    {
+      "id": "img_science_lab_board",
+      "asset_type": "generated_image",
+      "visual_prompt": "Clean modern research-room still: evidence board, notebooks, and instruments, no people in identifiable close-up, cool daylight, documentary 1280x720",
+      "estimated_duration_seconds": 1.0,
+      "can_reuse_elsewhere": true,
+      "used_in_scenes": [
+        8
+      ],
+      "generation_provider": "leonardo",
+      "generation_model": "phoenix-v1.0",
+      "notes": ""
+    },
+    {
+      "id": "mg_science_criteria",
+      "asset_type": "motion_graphic",
+      "visual_prompt": "Motion graphic of scientific tests for a claim: clear event, independent evidence, reduced error/deception, repeatability. A final panel remains blank for an untestable supernatural cause without a prediction",
+      "estimated_duration_seconds": 29.108,
+      "can_reuse_elsewhere": false,
+      "used_in_scenes": [
+        8
+      ],
+      "generation_provider": "local",
+      "generation_model": "",
+      "notes": ""
+    },
+    {
+      "id": "mg_step_trial",
+      "asset_type": "motion_graphic",
+      "visual_prompt": "Neutral reconstruction of the STEP trial: randomized groups, intercessory prayer assignment, heart-bypass recovery, 2006 American Heart Journal. Show complication comparison without a universal conclusion about all prayer",
+      "estimated_duration_seconds": 32.7,
+      "can_reuse_elsewhere": false,
+      "used_in_scenes": [
+        9
+      ],
+      "generation_provider": "local",
+      "generation_model": "",
+      "notes": ""
+    },
+    {
+      "id": "mg_medical_recovery",
+      "asset_type": "motion_graphic",
+      "visual_prompt": "Medical timeline motion graphic: fluctuating illness, delayed treatment effect, uncertain diagnosis, regression to the mean, placebo, incomplete records, and success-case selection. No invented patient or disease",
+      "estimated_duration_seconds": 24.901,
+      "can_reuse_elsewhere": false,
+      "used_in_scenes": [
+        10
+      ],
+      "generation_provider": "local",
+      "generation_model": "",
+      "notes": ""
+    },
+    {
+      "id": "img_lourdes_pilgrims",
+      "asset_type": "generated_image",
+      "visual_prompt": "Respectful wide still of a Catholic pilgrimage crowd at Lourdes in southwestern France: rain, candles, Pyrenees-town shrine architecture, historically European pilgrims. Inspired by Lourdes without copying a copyrighted photograph. No instant miraculous cure shown as fact, 1280x720",
+      "estimated_duration_seconds": 1.0,
+      "can_reuse_elsewhere": false,
+      "used_in_scenes": [
+        11
+      ],
+      "generation_provider": "leonardo",
+      "generation_model": "phoenix-v1.0",
+      "notes": ""
+    },
+    {
+      "id": "img_lourdes_records",
+      "asset_type": "generated_image",
+      "visual_prompt": "Archival-style still of medical review folders and annotated pages on a wooden desk in a Lourdes medical-bureau setting. Fictionalized French/European documents, no real patient names, muted paper texture, 1280x720",
+      "estimated_duration_seconds": 1.0,
+      "can_reuse_elsewhere": false,
+      "used_in_scenes": [
+        11
+      ],
+      "generation_provider": "leonardo",
+      "generation_model": "phoenix-v1.0",
+      "notes": ""
+    },
+    {
+      "id": "mg_selection_effect",
+      "asset_type": "motion_graphic",
+      "visual_prompt": "Analytical graphic: a few cases marked unexplained or recognized, against a much larger field of unreported outcomes and non-recoveries. Label: selection effect. Unexplained is not proven supernatural",
+      "estimated_duration_seconds": 10.309,
+      "can_reuse_elsewhere": false,
+      "used_in_scenes": [
+        11
+      ],
+      "generation_provider": "local",
+      "generation_model": "",
+      "notes": ""
+    },
+    {
+      "id": "vid_fatima_crowd",
+      "asset_type": "generated_video",
+      "visual_prompt": "Historical documentary clip in archival-inspired color: 13 October 1917 at Cova da Iria, Fátima, Portugal. Rural Portuguese crowd in period clothing looking toward a bright sun, wet ground, optical shimmer, conflicting faces. No CGI deity, no Indian setting, no single official miracle image",
+      "estimated_duration_seconds": 8.0,
+      "can_reuse_elsewhere": false,
+      "used_in_scenes": [
+        12
+      ],
+      "generation_provider": "leonardo",
+      "generation_model": "motion_2.0-fast",
+      "notes": "Generate one Motion 2.0 Fast clip; assembly holds or gently loops to cover narration."
+    },
+    {
+      "id": "mg_fatima_hypotheses",
+      "asset_type": "motion_graphic",
+      "visual_prompt": "Comparison graphic of non-identical witness descriptions plus competing hypotheses: optical effect, expectation, suggestion, perception. Explicit note: no controlled recording",
+      "estimated_duration_seconds": 10.32,
+      "can_reuse_elsewhere": false,
+      "used_in_scenes": [
+        12
+      ],
+      "generation_provider": "local",
+      "generation_model": "",
+      "notes": ""
+    },
+    {
+      "id": "img_viewpoint_skeptic",
+      "asset_type": "generated_image",
+      "visual_prompt": "Quiet study still: an Indian investigator or academic at a desk with notes and natural-explanation diagrams, contemporary Indian study or university office, cool daylight, everyday clothing, respectful rather than sarcastic, 1280x720",
+      "estimated_duration_seconds": 1.0,
+      "can_reuse_elsewhere": false,
+      "used_in_scenes": [
+        13
+      ],
+      "generation_provider": "leonardo",
+      "generation_model": "phoenix-v1.0",
+      "notes": ""
+    },
+    {
+      "id": "img_viewpoint_faith",
+      "asset_type": "generated_image",
+      "visual_prompt": "Respectful still of a quiet contemporary Indian home prayer space, dust in window light, closed book, an Indian listener in silhouette. Modest and everyday, no grand temple, dignity, no caricature, 1280x720",
+      "estimated_duration_seconds": 1.0,
+      "can_reuse_elsewhere": false,
+      "used_in_scenes": [
+        13
+      ],
+      "generation_provider": "leonardo",
+      "generation_model": "phoenix-v1.0",
+      "notes": ""
+    },
+    {
+      "id": "img_viewpoint_agnostic",
+      "asset_type": "generated_image",
+      "visual_prompt": "Night landscape still with an Indian person small in frame on an ordinary terrace or open ground, looking at an uncertain sky. Humble, unresolved, photoreal 1280x720",
+      "estimated_duration_seconds": 1.0,
+      "can_reuse_elsewhere": true,
+      "used_in_scenes": [
+        13
+      ],
+      "generation_provider": "leonardo",
+      "generation_model": "phoenix-v1.0",
+      "notes": ""
+    },
+    {
+      "id": "vid_closing_reflection",
+      "asset_type": "generated_video",
+      "visual_prompt": "Poetic documentary clip: slow pullback from a thoughtful Indian face into a wide ambiguous landscape of light and shadow. Could be an extraordinary event or a mind seeking meaning. Quiet, unresolved, no confirmed miracle, no temple spectacle",
+      "estimated_duration_seconds": 8.0,
+      "can_reuse_elsewhere": false,
+      "used_in_scenes": [
+        14
+      ],
+      "generation_provider": "leonardo",
+      "generation_model": "motion_2.0-fast",
+      "notes": "Generate one Motion 2.0 Fast clip; assembly holds or gently loops to cover narration."
+    },
+    {
+      "id": "txt_open_question",
+      "asset_type": "text_overlay",
+      "visual_prompt": "Final Hindi card: 'क्या हमने अलौकिक शक्ति देखी थी, या अपने दिमाग को एक अनोखी घटना का अर्थ देते हुए देखा?' Slow fade to black",
+      "estimated_duration_seconds": 13.406,
+      "can_reuse_elsewhere": false,
+      "used_in_scenes": [
+        14
+      ],
+      "generation_provider": "local",
+      "generation_model": "",
+      "notes": ""
+    }
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "id": "hook",
+      "title": "चमत्कार या कुछ और?",
+      "narration_section": "Opening hook",
+      "start_seconds": 0.0,
+      "end_seconds": 42.608,
+      "duration_seconds": 42.608,
+      "visual_strategy": "Montage of two stills and one motion beat, then a title question overlay.",
+      "mood": "mysterious, curious, restrained",
+      "transition": "fade_from_black",
+      "visual_assets": [
+        {
+          "asset_id": "img_hospital_corridor",
+          "asset_type": "generated_image",
+          "start_seconds": 0.0,
+          "end_seconds": 12.002,
+          "duration_seconds": 12.002,
+          "visual_prompt": "Photoreal documentary still: empty contemporary Indian hospital corridor at dusk, one vacant bed visible through an open door, muted teal and warm practical lights, no miracle glow, no identifiable patient, cinematic 1280x720",
+          "camera_movement": "slow_push_in",
+          "transition": "fade_from_black",
+          "layer": "base",
+          "reuse_of": null,
+          "can_reuse_elsewhere": true,
+          "notes": ""
+        },
+        {
+          "asset_id": "vid_hook_ambiguous_light",
+          "asset_type": "generated_video",
+          "start_seconds": 12.002,
+          "end_seconds": 26.005,
+          "duration_seconds": 14.003,
+          "visual_prompt": "Cinematic documentary clip of a contemporary Indian crowd of mixed ages in everyday clothing looking toward an indistinct glow in the distance. Light remains ambiguous, not a confirmed apparition. Soft handheld drift, muted gold and blue, realistic Indian faces, no traditional costume spectacle, no text, no logos",
+          "camera_movement": "slow_push_in",
+          "transition": "cross_dissolve",
+          "layer": "base",
+          "reuse_of": null,
+          "can_reuse_elsewhere": true,
+          "notes": "Generate one Motion 2.0 Fast clip; assembly holds or gently loops to cover narration."
+        },
+        {
+          "asset_id": "img_prayer_uncertainty",
+          "asset_type": "generated_image",
+          "start_seconds": 26.005,
+          "end_seconds": 42.608,
+          "duration_seconds": 16.603,
+          "visual_prompt": "Close documentary still of adult Indian hands in quiet prayer, face partly out of frame, ordinary contemporary indoor light, uncertainty rather than ecstasy, no temple or religious symbol centered as proof, photoreal, 1280x720",
+          "camera_movement": "ken_burns",
+          "transition": "cross_dissolve",
+          "layer": "base",
+          "reuse_of": null,
+          "can_reuse_elsewhere": true,
+          "notes": ""
+        },
+        {
+          "asset_id": "txt_hook_question",
+          "asset_type": "text_overlay",
+          "start_seconds": 36.008,
+          "end_seconds": 42.608,
+          "duration_seconds": 6.6,
+          "visual_prompt": "Minimal Hindi title card over a darkened still: 'क्या हर अनोखी घटना चमत्कार होती है?' Clean sans-serif, slow fade, no spectacle",
+          "camera_movement": "none",
+          "transition": "cross_dissolve",
+          "layer": "overlay",
+          "reuse_of": null,
+          "can_reuse_elsewhere": false,
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "scene_number": 2,
+      "id": "interpretation",
+      "title": "घटना, रिपोर्ट और व्याख्या",
+      "narration_section": "Cultural interpretation and standards of evidence",
+      "start_seconds": 42.608,
+      "end_seconds": 100.711,
+      "duration_seconds": 58.102,
+      "visual_strategy": "Establishing observers still, then a three-question evidence graphic.",
+      "mood": "analytical, open-minded",
+      "transition": "cross_dissolve",
+      "visual_assets": [
+        {
+          "asset_id": "img_observers_ambiguous_event",
+          "asset_type": "generated_image",
+          "start_seconds": 42.608,
+          "end_seconds": 60.64,
+          "duration_seconds": 18.032,
+          "visual_prompt": "Wide documentary still: several Indian civilians of different ages in everyday clothing observing the same ambiguous outdoor event in an ordinary neighborhood, mixed expressions, faint abstract cultural motifs without naming a religion or showing a temple, overcast light, 1280x720",
+          "camera_movement": "pan_right",
+          "transition": "cross_dissolve",
+          "layer": "base",
+          "reuse_of": null,
+          "can_reuse_elsewhere": true,
+          "notes": ""
+        },
+        {
+          "asset_id": "mg_three_questions",
+          "asset_type": "motion_graphic",
+          "start_seconds": 60.64,
+          "end_seconds": 100.711,
+          "duration_seconds": 40.071,
+          "visual_prompt": "Editorial motion graphic with three sequential cards in Hindi/English: 1 unusual event, 2 accurate report, 3 supernatural cause. Neutral evidence board, no miracle imagery, calm kinetic type",
+          "camera_movement": "subtle_parallax",
+          "transition": "graphic_wipe",
+          "layer": "base",
+          "reuse_of": null,
+          "can_reuse_elsewhere": false,
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "scene_number": 3,
+      "id": "agency_detection",
+      "title": "दिमाग और एजेंसी डिटेक्शन",
+      "narration_section": "Agency detection",
+      "start_seconds": 100.711,
+      "end_seconds": 125.612,
+      "duration_seconds": 24.901,
+      "visual_strategy": "One generated night interior clip; motion is the idea.",
+      "mood": "tense but scientific",
+      "transition": "sound_bridge",
+      "visual_assets": [
+        {
+          "asset_id": "vid_agency_night",
+          "asset_type": "generated_video",
+          "start_seconds": 100.711,
+          "end_seconds": 125.612,
+          "duration_seconds": 24.901,
+          "visual_prompt": "Nighttime interior documentary clip: an Indian person in an ordinary contemporary Indian home reacts to an unclear sound, curtain shifts, shadows move, no ghost or figure is revealed. Natural low light, subtle tension, photoreal, single continuous take feeling",
+          "camera_movement": "slow_push_in",
+          "transition": "sound_bridge",
+          "layer": "base",
+          "reuse_of": null,
+          "can_reuse_elsewhere": false,
+          "notes": "Generate one Motion 2.0 Fast clip; assembly holds or gently loops to cover narration."
+        }
+      ]
+    },
+    {
+      "scene_number": 4,
+      "id": "apophenia",
+      "title": "अस्पष्ट चीजों में पैटर्न",
+      "narration_section": "Pattern detection and apophenia",
+      "start_seconds": 125.612,
+      "end_seconds": 146.086,
+      "duration_seconds": 20.474,
+      "visual_strategy": "One cloud-pattern clip held under the full explanation.",
+      "mood": "wondering, perceptual, ambiguous",
+      "transition": "morph_cut",
+      "visual_assets": [
+        {
+          "asset_id": "vid_apophenia_clouds",
+          "asset_type": "generated_video",
+          "start_seconds": 125.612,
+          "end_seconds": 146.086,
+          "duration_seconds": 20.474,
+          "visual_prompt": "Time-lapse documentary clip of ordinary monsoon clouds in which a face-like pattern briefly appears and dissolves back into randomness. No divine figure, restrained wonder, photoreal sky",
+          "camera_movement": "tilt_up",
+          "transition": "morph_cut",
+          "layer": "base",
+          "reuse_of": null,
+          "can_reuse_elsewhere": false,
+          "notes": "Generate one Motion 2.0 Fast clip; assembly holds or gently loops to cover narration."
+        }
+      ]
+    },
+    {
+      "scene_number": 5,
+      "id": "confirmation_bias",
+      "title": "कन्फर्मेशन बायस",
+      "narration_section": "Selective memory of confirming outcomes",
+      "start_seconds": 146.086,
+      "end_seconds": 174.86,
+      "duration_seconds": 28.774,
+      "visual_strategy": "Reuse the prayer plate, then a memory-board motion graphic.",
+      "mood": "clear, reflective, investigative",
+      "transition": "graphic_wipe",
+      "visual_assets": [
+        {
+          "asset_id": "reuse_img_prayer_uncertainty_146",
+          "asset_type": "reuse",
+          "start_seconds": 146.086,
+          "end_seconds": 154.024,
+          "duration_seconds": 7.938,
+          "visual_prompt": "Reuse the prayer still as a memory plate while narration introduces confirmation bias.",
+          "camera_movement": "slow_push_in",
+          "transition": "graphic_wipe",
+          "layer": "base",
+          "reuse_of": "img_prayer_uncertainty",
+          "can_reuse_elsewhere": false,
+          "notes": ""
+        },
+        {
+          "asset_id": "mg_confirmation_bias",
+          "asset_type": "motion_graphic",
+          "start_seconds": 154.024,
+          "end_seconds": 174.86,
+          "duration_seconds": 20.836,
+          "visual_prompt": "Motion graphic memory board: one vividly highlighted 'answered' prayer versus many faded unanswered entries; a prediction label is rewritten after an event. Neutral documentary type, no endorsement of any faith",
+          "camera_movement": "slow_push_in",
+          "transition": "graphic_wipe",
+          "layer": "base",
+          "reuse_of": null,
+          "can_reuse_elsewhere": false,
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "scene_number": 6,
+      "id": "memory",
+      "title": "याददाश्त कैमरा नहीं है",
+      "narration_section": "Memory reconstruction",
+      "start_seconds": 174.86,
+      "end_seconds": 200.868,
+      "duration_seconds": 26.008,
+      "visual_strategy": "One generated clip of a reconstructed recollection.",
+      "mood": "intimate, thoughtful, psychologically subtle",
+      "transition": "soft_dissolve",
+      "visual_assets": [
+        {
+          "asset_id": "vid_memory_reconstruction",
+          "asset_type": "generated_video",
+          "start_seconds": 174.86,
+          "end_seconds": 200.868,
+          "duration_seconds": 26.008,
+          "visual_prompt": "Intimate documentary clip of an Indian person recalling an intense event while the remembered image subtly restitches: a detail shifts, a blank is filled by a later explanation. Ordinary contemporary room, photoreal, not horror, confidence separated from accuracy",
+          "camera_movement": "slow_push_in",
+          "transition": "soft_dissolve",
+          "layer": "base",
+          "reuse_of": null,
+          "can_reuse_elsewhere": false,
+          "notes": "Generate one Motion 2.0 Fast clip; assembly holds or gently loops to cover narration."
+        }
+      ]
+    },
+    {
+      "scene_number": 7,
+      "id": "meaning_and_social_influence",
+      "title": "अर्थ, उम्मीद और सामाजिक असर",
+      "narration_section": "Emotional needs, testimony, and repeated stories",
+      "start_seconds": 200.868,
+      "end_seconds": 267.824,
+      "duration_seconds": 66.956,
+      "visual_strategy": "Three stills at topic shifts: intensity, hope, social spread.",
+      "mood": "empathetic, humane, contemplative",
+      "transition": "cross_dissolve",
+      "visual_assets": [
+        {
+          "asset_id": "img_vivid_experience",
+          "asset_type": "generated_image",
+          "start_seconds": 200.868,
+          "end_seconds": 220.855,
+          "duration_seconds": 19.987,
+          "visual_prompt": "Close documentary portrait of an Indian adult after an intense personal experience, eyes wet, ordinary contemporary Indian room, earthly lighting, everyday clothing, no supernatural proof in frame, 1280x720",
+          "camera_movement": "slow_push_in",
+          "transition": "cross_dissolve",
+          "layer": "base",
+          "reuse_of": null,
+          "can_reuse_elsewhere": false,
+          "notes": ""
+        },
+        {
+          "asset_id": "img_grief_and_hope",
+          "asset_type": "generated_image",
+          "start_seconds": 220.855,
+          "end_seconds": 242.84,
+          "duration_seconds": 21.986,
+          "visual_prompt": "Respectful still of a contemporary Indian hospital waiting area at dawn: two Indian family members holding hands, empty chair, window light, no staged miracle recovery, photoreal 1280x720",
+          "camera_movement": "ken_burns",
+          "transition": "cross_dissolve",
+          "layer": "base",
+          "reuse_of": null,
+          "can_reuse_elsewhere": true,
+          "notes": ""
+        },
+        {
+          "asset_id": "img_story_transmission",
+          "asset_type": "generated_image",
+          "start_seconds": 242.84,
+          "end_seconds": 267.824,
+          "duration_seconds": 24.984,
+          "visual_prompt": "Documentary still of an Indian family conversation around a table with a book and a muted television in the background. Communal storytelling in a contemporary Indian home, everyday clothing, no ridicule, warm practical light, 1280x720",
+          "camera_movement": "pan_left",
+          "transition": "cross_dissolve",
+          "layer": "base",
+          "reuse_of": null,
+          "can_reuse_elsewhere": false,
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "scene_number": 8,
+      "id": "scientific_framework",
+      "title": "विज्ञान किन सवालों से शुरू करता है?",
+      "narration_section": "Scientific standards and limits",
+      "start_seconds": 267.824,
+      "end_seconds": 310.985,
+      "duration_seconds": 43.162,
+      "visual_strategy": "Lab establishing still, then criteria motion graphic.",
+      "mood": "methodical, balanced, inquisitive",
+      "transition": "match_cut",
+      "visual_assets": [
+        {
+          "asset_id": "img_science_lab_board",
+          "asset_type": "generated_image",
+          "start_seconds": 267.824,
+          "end_seconds": 281.877,
+          "duration_seconds": 14.053,
+          "visual_prompt": "Clean modern research-room still: evidence board, notebooks, and instruments, no people in identifiable close-up, cool daylight, documentary 1280x720",
+          "camera_movement": "slow_push_in",
+          "transition": "match_cut",
+          "layer": "base",
+          "reuse_of": null,
+          "can_reuse_elsewhere": true,
+          "notes": ""
+        },
+        {
+          "asset_id": "mg_science_criteria",
+          "asset_type": "motion_graphic",
+          "start_seconds": 281.877,
+          "end_seconds": 310.985,
+          "duration_seconds": 29.108,
+          "visual_prompt": "Motion graphic of scientific tests for a claim: clear event, independent evidence, reduced error/deception, repeatability. A final panel remains blank for an untestable supernatural cause without a prediction",
+          "camera_movement": "subtle_parallax",
+          "transition": "match_cut",
+          "layer": "base",
+          "reuse_of": null,
+          "can_reuse_elsewhere": false,
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "scene_number": 9,
+      "id": "step_trial",
+      "title": "STEP ट्रायल",
+      "narration_section": "Named case study: STEP prayer study",
+      "start_seconds": 310.985,
+      "end_seconds": 353.594,
+      "duration_seconds": 42.608,
+      "visual_strategy": "Reuse hospital plate, then study-design motion graphic.",
+      "mood": "clinical, precise, balanced",
+      "transition": "clean_cut",
+      "visual_assets": [
+        {
+          "asset_id": "reuse_img_hospital_corridor_311",
+          "asset_type": "reuse",
+          "start_seconds": 310.985,
+          "end_seconds": 320.894,
+          "duration_seconds": 9.909,
+          "visual_prompt": "Reuse the hospital corridor as a clinical establishing plate for the STEP trial.",
+          "camera_movement": "slow_pull_out",
+          "transition": "clean_cut",
+          "layer": "base",
+          "reuse_of": "img_hospital_corridor",
+          "can_reuse_elsewhere": false,
+          "notes": ""
+        },
+        {
+          "asset_id": "mg_step_trial",
+          "asset_type": "motion_graphic",
+          "start_seconds": 320.894,
+          "end_seconds": 353.594,
+          "duration_seconds": 32.7,
+          "visual_prompt": "Neutral reconstruction of the STEP trial: randomized groups, intercessory prayer assignment, heart-bypass recovery, 2006 American Heart Journal. Show complication comparison without a universal conclusion about all prayer",
+          "camera_movement": "subtle_parallax",
+          "transition": "clean_cut",
+          "layer": "base",
+          "reuse_of": null,
+          "can_reuse_elsewhere": false,
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "scene_number": 10,
+      "id": "medical_recovery",
+      "title": "हर सुधार चमत्कार नहीं",
+      "narration_section": "Natural and statistical explanations for recovery",
+      "start_seconds": 353.594,
+      "end_seconds": 378.495,
+      "duration_seconds": 24.901,
+      "visual_strategy": "Single educational timeline graphic for natural explanations.",
+      "mood": "educational, cautious, grounded",
+      "transition": "data_wipe",
+      "visual_assets": [
+        {
+          "asset_id": "mg_medical_recovery",
+          "asset_type": "motion_graphic",
+          "start_seconds": 353.594,
+          "end_seconds": 378.495,
+          "duration_seconds": 24.901,
+          "visual_prompt": "Medical timeline motion graphic: fluctuating illness, delayed treatment effect, uncertain diagnosis, regression to the mean, placebo, incomplete records, and success-case selection. No invented patient or disease",
+          "camera_movement": "pan_right",
+          "transition": "data_wipe",
+          "layer": "base",
+          "reuse_of": null,
+          "can_reuse_elsewhere": false,
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "scene_number": 11,
+      "id": "lourdes",
+      "title": "लूर्द के हीलिंग रिकॉर्ड",
+      "narration_section": "Named case study: Lourdes",
+      "start_seconds": 378.495,
+      "end_seconds": 407.822,
+      "duration_seconds": 29.328,
+      "visual_strategy": "Pilgrim still, archival still, then selection-effect graphic.",
+      "mood": "respectful, archival, questioning",
+      "transition": "page_turn",
+      "visual_assets": [
+        {
+          "asset_id": "img_lourdes_pilgrims",
+          "asset_type": "generated_image",
+          "start_seconds": 378.495,
+          "end_seconds": 388.505,
+          "duration_seconds": 10.01,
+          "visual_prompt": "Respectful wide still of a Catholic pilgrimage crowd at Lourdes in southwestern France: rain, candles, Pyrenees-town shrine architecture, historically European pilgrims. Inspired by Lourdes without copying a copyrighted photograph. No instant miraculous cure shown as fact, 1280x720",
+          "camera_movement": "pan_right",
+          "transition": "page_turn",
+          "layer": "base",
+          "reuse_of": null,
+          "can_reuse_elsewhere": false,
+          "notes": ""
+        },
+        {
+          "asset_id": "img_lourdes_records",
+          "asset_type": "generated_image",
+          "start_seconds": 388.505,
+          "end_seconds": 397.513,
+          "duration_seconds": 9.009,
+          "visual_prompt": "Archival-style still of medical review folders and annotated pages on a wooden desk in a Lourdes medical-bureau setting. Fictionalized French/European documents, no real patient names, muted paper texture, 1280x720",
+          "camera_movement": "ken_burns",
+          "transition": "page_turn",
+          "layer": "base",
+          "reuse_of": null,
+          "can_reuse_elsewhere": false,
+          "notes": ""
+        },
+        {
+          "asset_id": "mg_selection_effect",
+          "asset_type": "motion_graphic",
+          "start_seconds": 397.513,
+          "end_seconds": 407.822,
+          "duration_seconds": 10.309,
+          "visual_prompt": "Analytical graphic: a few cases marked unexplained or recognized, against a much larger field of unreported outcomes and non-recoveries. Label: selection effect. Unexplained is not proven supernatural",
+          "camera_movement": "subtle_parallax",
+          "transition": "graphic_wipe",
+          "layer": "base",
+          "reuse_of": null,
+          "can_reuse_elsewhere": false,
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "scene_number": 12,
+      "id": "fatima",
+      "title": "फातिमा और ‘मिरेकल ऑफ द सन’",
+      "narration_section": "Named case study: Fatima, 1917",
+      "start_seconds": 407.822,
+      "end_seconds": 432.17,
+      "duration_seconds": 24.348,
+      "visual_strategy": "One atmospheric crowd clip, then competing-hypothesis graphic.",
+      "mood": "historical, atmospheric, uncertain",
+      "transition": "archival_flicker",
+      "visual_assets": [
+        {
+          "asset_id": "vid_fatima_crowd",
+          "asset_type": "generated_video",
+          "start_seconds": 407.822,
+          "end_seconds": 421.85,
+          "duration_seconds": 14.028,
+          "visual_prompt": "Historical documentary clip in archival-inspired color: 13 October 1917 at Cova da Iria, Fátima, Portugal. Rural Portuguese crowd in period clothing looking toward a bright sun, wet ground, optical shimmer, conflicting faces. No CGI deity, no Indian setting, no single official miracle image",
+          "camera_movement": "tilt_up",
+          "transition": "archival_flicker",
+          "layer": "base",
+          "reuse_of": null,
+          "can_reuse_elsewhere": false,
+          "notes": "Generate one Motion 2.0 Fast clip; assembly holds or gently loops to cover narration."
+        },
+        {
+          "asset_id": "mg_fatima_hypotheses",
+          "asset_type": "motion_graphic",
+          "start_seconds": 421.85,
+          "end_seconds": 432.17,
+          "duration_seconds": 10.32,
+          "visual_prompt": "Comparison graphic of non-identical witness descriptions plus competing hypotheses: optical effect, expectation, suggestion, perception. Explicit note: no controlled recording",
+          "camera_movement": "subtle_parallax",
+          "transition": "archival_flicker",
+          "layer": "base",
+          "reuse_of": null,
+          "can_reuse_elsewhere": false,
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "scene_number": 13,
+      "id": "competing_viewpoints",
+      "title": "तीन ईमानदार दृष्टिकोण",
+      "narration_section": "Skeptical, religious, and agnostic positions",
+      "start_seconds": 432.17,
+      "end_seconds": 484.185,
+      "duration_seconds": 52.015,
+      "visual_strategy": "Three portrait stills, one per honest position.",
+      "mood": "balanced, respectful, intellectually open",
+      "transition": "three_way_dissolve",
+      "visual_assets": [
+        {
+          "asset_id": "img_viewpoint_skeptic",
+          "asset_type": "generated_image",
+          "start_seconds": 432.17,
+          "end_seconds": 449.175,
+          "duration_seconds": 17.005,
+          "visual_prompt": "Quiet study still: an Indian investigator or academic at a desk with notes and natural-explanation diagrams, contemporary Indian study or university office, cool daylight, everyday clothing, respectful rather than sarcastic, 1280x720",
+          "camera_movement": "slow_push_in",
+          "transition": "three_way_dissolve",
+          "layer": "base",
+          "reuse_of": null,
+          "can_reuse_elsewhere": false,
+          "notes": ""
+        },
+        {
+          "asset_id": "img_viewpoint_faith",
+          "asset_type": "generated_image",
+          "start_seconds": 449.175,
+          "end_seconds": 466.18,
+          "duration_seconds": 17.005,
+          "visual_prompt": "Respectful still of a quiet contemporary Indian home prayer space, dust in window light, closed book, an Indian listener in silhouette. Modest and everyday, no grand temple, dignity, no caricature, 1280x720",
+          "camera_movement": "ken_burns",
+          "transition": "cross_dissolve",
+          "layer": "base",
+          "reuse_of": null,
+          "can_reuse_elsewhere": false,
+          "notes": ""
+        },
+        {
+          "asset_id": "img_viewpoint_agnostic",
+          "asset_type": "generated_image",
+          "start_seconds": 466.18,
+          "end_seconds": 484.185,
+          "duration_seconds": 18.005,
+          "visual_prompt": "Night landscape still with an Indian person small in frame on an ordinary terrace or open ground, looking at an uncertain sky. Humble, unresolved, photoreal 1280x720",
+          "camera_movement": "slow_pull_out",
+          "transition": "cross_dissolve",
+          "layer": "base",
+          "reuse_of": null,
+          "can_reuse_elsewhere": true,
+          "notes": ""
+        }
+      ]
+    },
+    {
+      "scene_number": 14,
+      "id": "open_question",
+      "title": "रहस्य कहाँ है?",
+      "narration_section": "Closing reflection",
+      "start_seconds": 484.185,
+      "end_seconds": 519.6,
+      "duration_seconds": 35.415,
+      "visual_strategy": "Generated reflective pullback, reused opening light, final question card.",
+      "mood": "poetic, reflective, unresolved",
+      "transition": "fade_to_black",
+      "visual_assets": [
+        {
+          "asset_id": "vid_closing_reflection",
+          "asset_type": "generated_video",
+          "start_seconds": 484.185,
+          "end_seconds": 506.194,
+          "duration_seconds": 22.009,
+          "visual_prompt": "Poetic documentary clip: slow pullback from a thoughtful Indian face into a wide ambiguous landscape of light and shadow. Could be an extraordinary event or a mind seeking meaning. Quiet, unresolved, no confirmed miracle, no temple spectacle",
+          "camera_movement": "slow_pull_out",
+          "transition": "fade_to_black",
+          "layer": "base",
+          "reuse_of": null,
+          "can_reuse_elsewhere": false,
+          "notes": "Generate one Motion 2.0 Fast clip; assembly holds or gently loops to cover narration."
+        },
+        {
+          "asset_id": "reuse_vid_hook_ambiguous_light_506",
+          "asset_type": "reuse",
+          "start_seconds": 506.194,
+          "end_seconds": 519.6,
+          "duration_seconds": 13.406,
+          "visual_prompt": "Return to the opening ambiguous light as the final question lands.",
+          "camera_movement": "hold",
+          "transition": "cross_dissolve",
+          "layer": "base",
+          "reuse_of": "vid_hook_ambiguous_light",
+          "can_reuse_elsewhere": false,
+          "notes": ""
+        },
+        {
+          "asset_id": "txt_open_question",
+          "asset_type": "text_overlay",
+          "start_seconds": 506.194,
+          "end_seconds": 519.6,
+          "duration_seconds": 13.406,
+          "visual_prompt": "Final Hindi card: 'क्या हमने अलौकिक शक्ति देखी थी, या अपने दिमाग को एक अनोखी घटना का अर्थ देते हुए देखा?' Slow fade to black",
+          "camera_movement": "none",
+          "transition": "fade_to_black",
+          "layer": "overlay",
+          "reuse_of": null,
+          "can_reuse_elsewhere": false,
+          "notes": ""
+        }
+      ]
+    }
+  ]
+}
